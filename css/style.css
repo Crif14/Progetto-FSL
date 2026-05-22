@@ -1,0 +1,348 @@
+/*
+   style.css  —  Stile Minimal / Editorial — Light Mode
+   Tailwind gestisce il layout, qui definiamo identità visiva
+*/
+
+/*Variabili */
+:root {
+    --color-bg: #f8f6f1;
+    /* carta leggermente calda */
+    --color-surface: #ffffff;
+    --color-ink: #111111;
+    --color-muted: #888880;
+    --color-border: #e2ddd6;
+    --color-accent: #1a1a1a;
+    /* quasi nero — elegante */
+    --color-tag: #111111;
+    --color-card: #ffffff;
+    --timeline-gap: 320px;
+}
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Scrollbar*/
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+}
+
+/* NAVBAR*/
+.nav-bar {
+    background: rgba(248, 246, 241, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* TIMELINE ORIZZONTALE*/
+.timeline-outer {
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 6rem;
+    cursor: grab;
+    user-select: none;
+}
+
+.timeline-outer:active {
+    cursor: grabbing;
+}
+
+/* Linea centrale */
+.timeline-outer::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--color-border);
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.timeline-track {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 0 6rem;
+    width: max-content;
+    will-change: transform;
+    transition: transform 0.05s linear;
+}
+
+/* Card*/
+.timeline-item {
+    position: relative;
+    width: var(--timeline-gap);
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-card {
+    margin-bottom: 5rem;
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+    margin-top: 5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    background: var(--color-border);
+    z-index: 0;
+    transform: translateX(-50%);
+}
+
+.timeline-item:nth-child(odd)::before {
+    bottom: 0;
+    height: 5rem;
+}
+
+.timeline-item:nth-child(even)::before {
+    top: 0;
+    height: 5rem;
+}
+
+/* Dot */
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    border: 2px solid var(--color-bg);
+    box-shadow: 0 0 0 1px var(--color-ink);
+    z-index: 2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: translate(-50%, -50%) scale(1.5);
+    box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+/* Card contenuto */
+.timeline-card {
+    position: relative;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    /* angoli quasi dritti — editoriale */
+    padding: 1.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    text-decoration: none;
+    display: block;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    border-color: var(--color-ink);
+}
+
+.timeline-card .card-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+}
+
+.timeline-card .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.timeline-card .card-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--color-muted);
+    letter-spacing: 0.06em;
+}
+
+.timeline-card .card-ente {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-top: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.timeline-card .card-arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+.timeline-card:hover .card-arrow {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: white;
+    transform: rotate(45deg);
+}
+
+/* Frecce navigazione */
+.timeline-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.timeline-nav-btn:hover {
+    border-color: var(--color-ink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* PANNELLO CRUD*/
+.crud-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+/* PAGINA DETTAGLIO*/
+.detail-hero {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+/* CHI SONO — Punti di forza*/
+.strength-card {
+    border-left: 2px solid var(--color-ink);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.strength-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* FORM*/
+.form-input {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--color-ink);
+    background: var(--color-surface);
+}
+
+.form-input::placeholder {
+    color: var(--color-muted);
+}
+
+/* ANIMAZIONI*/
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.4s ease forwards;
+}
+
+.fade-up-delay-1 {
+    animation: fadeUp 0.4s ease 0.1s forwards;
+    opacity: 0;
+}
+
+.fade-up-delay-2 {
+    animation: fadeUp 0.4s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.fade-up-delay-3 {
+    animation: fadeUp 0.4s ease 0.3s forwards;
+    opacity: 0;
+}
+
+/* DIVISORE EDITORIALE*/
+.editorial-rule {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 0;
+}
