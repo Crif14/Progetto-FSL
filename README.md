@@ -57,7 +57,6 @@ http://lineatempofsl.infinityfree.me/?i=1
 |------------|----------|
 | **PHP 8.2** | Backend, query DB, logica pagine |
 | **MySQL 8.0** | Database relazionale |
-| **MySQLi OO** | Connessione DB con prepared statements |
 | **Tailwind CSS** | Layout e utility classes |
 | **CSS custom** | Timeline, animazioni, effetti drag |
 | **JavaScript** | Drag scroll timeline, modale CRUD |
