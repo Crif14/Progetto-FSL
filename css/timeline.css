@@ -1,0 +1,92 @@
+/* TIMELINE ORIZZONTALE*/
+.timeline-outer {
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 6rem;
+    cursor: grab;
+    user-select: none;
+}
+
+.timeline-outer:active {
+    cursor: grabbing;
+}
+
+.timeline-year-marker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 80px;
+    z-index: 3;
+}
+
+/* Etichetta anno — sopra la linea */
+.year-label {
+    position: absolute;
+    top: calc(50% - 36px);
+    /* sopra il dot */
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Frecce navigazione */
+.timeline-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+}
+
+.timeline-nav-btn:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.2);
+}
+
+/* Linea centrale con gradiente navy */
+.timeline-outer::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--color-border) 8%,
+            var(--color-accent) 50%,
+            var(--color-border) 92%,
+            transparent 100%);
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.timeline-track {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 0 6rem;
+    width: max-content;
+    will-change: transform;
+    transition: transform 0.05s linear;
+}

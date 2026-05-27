@@ -1,0 +1,6 @@
+.detail-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #e8eef7 100%);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.07);
+}

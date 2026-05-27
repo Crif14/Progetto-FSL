@@ -1,0 +1,29 @@
+.strength-card {
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0 8px 8px 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.strength-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.1);
+}
+
+
+/* BADGE / TAG generici*/
+.badge-navy {
+    display: inline-block;
+    background: var(--color-tag-bg);
+    color: var(--color-tag-txt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+}

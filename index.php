@@ -1,19 +1,16 @@
 <?php
-// ============================================================
-//  index.php  —  Pagina principale con Timeline
-// ============================================================
 require_once 'config/db.php';
 
 $pageTitle = 'Portfolio FSL — Home';
 
-// ── Flash message ────────────────────────────────────────────
+// Flash message 
 $flash = '';
 if (isset($_GET['success'])) {
     $flash = ($_GET['success'] === 'added')   ? 'FSL aggiunto con successo!'
            : (($_GET['success'] === 'deleted') ? 'FSL eliminato con successo.' : '');
 }
 
-// ── Recupera FSL con anno estratto via MySQL YEAR() ──────────
+// Recupera FSL con anno scolastico e nome ente, ordinati per anno
 $sql  = "SELECT fsl.id, fsl.titolo, fsl.anno_scolastico, ente.nome AS nome_ente
          FROM fsl
          JOIN ente ON fsl.id_ente = ente.id
@@ -22,7 +19,7 @@ $stmt = $conn->prepare($sql);
 $stmt->execute();
 $result = $stmt->get_result();
 
-// ── Raggruppa per anno scolastico (es. 2023 → "2023/24") ────
+// Raggruppamento per anno scolastico
 $fsl_per_anno = [];
 $anni         = [];
 
@@ -38,7 +35,7 @@ while ($row = $result->fetch_assoc()) {
 $anni = array_unique($anni);
 sort($anni);
 
-// ── Enti per il modale ───────────────────────────────────────
+//Enti per il modale
 $enti_stmt = $conn->prepare("SELECT id, nome FROM ente ORDER BY nome ASC");
 $enti_stmt->execute();
 $enti = $enti_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -55,13 +52,11 @@ include 'includes/header.php';
 </div>
 <?php endif; ?>
 
-<!-- ═══════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════ -->
+<!-- HERO-->
 <section class="px-6 md:px-12 pt-16 pb-8 fade-up">
     <p class="font-mono text-accent text-xs tracking-widest uppercase mb-3">Portafoglio</p>
     <h1 class="font-display text-6xl md:text-8xl text-ink leading-none tracking-wide mb-4">
-        Formazione<br><span class="text-accent">Scuola</span>Lavoro
+        Formazione<br><span class="text-accent">Scuola </span>Lavoro
     </h1>
     <p class="text-muted text-lg max-w-xl font-light">
         Un percorso cronologico delle mie esperienze in ambito professionale.<br>
@@ -69,9 +64,7 @@ include 'includes/header.php';
     </p>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     PANNELLO GESTIONE
-═══════════════════════════════════════════════════════════ -->
+<!-- PANNELLO GESTIONE-->
 <section class="px-6 md:px-12 py-4 fade-up fade-up-delay-1">
     <div class="crud-panel rounded-2xl px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -92,9 +85,7 @@ include 'includes/header.php';
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     TIMELINE CON ANNI
-═══════════════════════════════════════════════════════════ -->
+<!-- TIMELINE CON ANNI-->
 <section class="relative fade-up fade-up-delay-2">
 
     <button id="timeline-prev" class="timeline-nav-btn left-4" aria-label="Scorri a sinistra">
@@ -122,13 +113,13 @@ include 'includes/header.php';
             <?php foreach ($anni as $anno): ?>
                 <?php $card_index = 0; ?>
 
-                <!-- ── MARCATORE ANNO ── -->
+                <!-- MARCATORE ANNO -->
                 <div class="timeline-year-marker">
                     <div class="year-dot"></div>
                     <span class="year-label"><?= $anno ?></span>
                 </div>
 
-                <!-- ── FSL DI QUELL'ANNO ── -->
+                <!-- FSL DI QUELL'ANNO -->
                 <?php foreach ($fsl_per_anno[$anno] as $row): ?>
                 <div class="timeline-item">
                     <a href="fsl-dettaglio.php?id=<?= (int)$row['id'] ?>"
@@ -157,8 +148,8 @@ include 'includes/header.php';
             <?php endforeach; ?>
             <?php endif; ?>
 
-        </div><!-- /timeline-track -->
-    </div><!-- /timeline-outer -->
+        </div>
+    </div>
 </section>
 
 <p class="text-center text-muted text-xs font-mono py-3 fade-up fade-up-delay-3">

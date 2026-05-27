@@ -24,7 +24,7 @@ $conn->close();
 include 'includes/header.php';
 ?>
 
-<!--  HERO PERSONALE-->
+<!--HERO PERSONALE-->
 <section class="px-6 md:px-12 pt-16 pb-12 fade-up">
     <div class="flex flex-col md:flex-row items-start md:items-center gap-10">
 
@@ -55,7 +55,7 @@ include 'includes/header.php';
 <!--DESCRIZIONE + PUNTI DI FORZA-->
 <main class="px-6 md:px-12 pb-16 grid md:grid-cols-5 gap-12 fade-up fade-up-delay-1">
 
-    <!--  Chi sono -->
+    <!--Chi sono -->
     <div class="md:col-span-3">
         <p class="text-xs font-mono text-muted uppercase tracking-widest mb-5">Su di Me</p>
 

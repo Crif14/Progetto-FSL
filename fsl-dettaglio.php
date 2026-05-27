@@ -1,7 +1,7 @@
 <?php
 require_once 'config/db.php';
 
-// Validazione parametro GET ─
+// Validazione parametro GET 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id <= 0) {
@@ -16,7 +16,7 @@ $sql  = "SELECT fsl.id, fsl.titolo, fsl.descrizione, fsl.anno_scolastico,
          WHERE fsl.id = ?";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("i", $id);   // "i" = intero
+$stmt->bind_param("i", $id); 
 $stmt->execute();
 $result = $stmt->get_result();
 
@@ -33,7 +33,6 @@ $pageTitle = htmlspecialchars($fsl['titolo']) . ' — FSL ' . $fsl['anno_scolast
 include 'includes/header.php';
 ?>
 
-<!-- BREADCRUMB-->
 <div class="px-6 md:px-12 pt-8 fade-up">
     <nav class="flex items-center gap-2 text-xs font-mono text-muted">
         <a href="index.php" class="hover:text-accent transition-colors">Home</a>

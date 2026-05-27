@@ -1,5 +1,4 @@
 <?php
-//  gestione.php  —  CRUD: Aggiungi (INSERT) ed Elimina (DELETE)
 require_once 'config/db.php';
 
 $pageTitle = 'Gestione FSL';
