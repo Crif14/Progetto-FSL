@@ -1,7 +1,7 @@
 <?php
 require_once 'config/db.php';
 
-// ── Validazione parametro GET
+// Validazione parametro GET ─
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id <= 0) {
@@ -9,9 +9,7 @@ if ($id <= 0) {
     exit;
 }
 
-//Query con prepared statement─
-$sql  = "SELECT fsl.id, fsl.titolo, fsl.descrizione,
-                fsl.data_inizio, fsl.data_fine,
+$sql  = "SELECT fsl.id, fsl.titolo, fsl.descrizione, fsl.anno_scolastico,
                 ente.nome AS nome_ente, ente.descrizione AS desc_ente, ente.sito_web
          FROM fsl
          JOIN ente ON fsl.id_ente = ente.id
@@ -30,18 +28,12 @@ if ($result->num_rows === 0) {
 
 $fsl = $result->fetch_assoc();
 
-//Calcola durata
-$start    = new DateTime($fsl['data_inizio']);
-$end      = new DateTime($fsl['data_fine']);
-$diff     = $start->diff($end);
-$durata   = $diff->m + ($diff->y * 12);
-
-$pageTitle = htmlspecialchars($fsl['titolo']) . ' — FSL Dettaglio';
+$pageTitle = htmlspecialchars($fsl['titolo']) . ' — FSL ' . $fsl['anno_scolastico'];
 
 include 'includes/header.php';
 ?>
 
-<!--BREADCRUMB-->
+<!-- BREADCRUMB-->
 <div class="px-6 md:px-12 pt-8 fade-up">
     <nav class="flex items-center gap-2 text-xs font-mono text-muted">
         <a href="index.php" class="hover:text-accent transition-colors">Home</a>
@@ -67,26 +59,12 @@ include 'includes/header.php';
             </h1>
         </div>
 
-        <!-- Meta dati -->
-        <div class="flex flex-wrap gap-6 shrink-0">
-            <div class="text-right">
-                <p class="text-xs font-mono text-muted uppercase tracking-widest mb-1">Inizio</p>
-                <p class="font-display text-2xl text-paper">
-                    <?= date('M Y', strtotime($fsl['data_inizio'])) ?>
-                </p>
-            </div>
-            <div class="text-right">
-                <p class="text-xs font-mono text-muted uppercase tracking-widest mb-1">Fine</p>
-                <p class="font-display text-2xl text-paper">
-                    <?= date('M Y', strtotime($fsl['data_fine'])) ?>
-                </p>
-            </div>
-            <div class="text-right">
-                <p class="text-xs font-mono text-muted uppercase tracking-widest mb-1">Durata</p>
-                <p class="font-display text-2xl text-accent">
-                    <?= $durata ?> <span class="text-lg">mesi</span>
-                </p>
-            </div>
+        <!-- Anno scolastico -->
+        <div class="shrink-0">
+            <p class="text-xs font-mono text-muted uppercase tracking-widest mb-1">Anno Scolastico</p>
+            <p class="font-display text-4xl text-accent">
+                <?= htmlspecialchars($fsl['anno_scolastico']) ?>
+            </p>
         </div>
     </div>
 </section>
@@ -94,7 +72,7 @@ include 'includes/header.php';
 <!-- CORPO PRINCIPALE-->
 <main class="px-6 md:px-12 py-12 grid md:grid-cols-3 gap-10 fade-up fade-up-delay-2">
 
-    <!-- Colonna sinistra: Descrizione progetto -->
+    <!-- Descrizione progetto -->
     <div class="md:col-span-2">
         <p class="text-xs font-mono text-muted uppercase tracking-widest mb-4">
             Descrizione del Progetto
@@ -112,7 +90,7 @@ include 'includes/header.php';
         </div>
     </div>
 
-    <!-- Colonna destra: Info ente -->
+    <!-- Info ente -->
     <aside>
         <div class="bg-card border border-white/08 rounded-2xl p-6 sticky top-24">
             <p class="text-xs font-mono text-muted uppercase tracking-widest mb-4">
@@ -141,27 +119,19 @@ include 'includes/header.php';
             </a>
             <?php endif; ?>
 
-            <!-- Date compatte -->
-            <div class="mt-6 pt-6 border-t border-white/08 grid grid-cols-2 gap-4">
-                <div>
-                    <p class="text-xs font-mono text-muted mb-1">Inizio</p>
-                    <p class="text-paper text-sm font-semibold">
-                        <?= date('d/m/Y', strtotime($fsl['data_inizio'])) ?>
-                    </p>
-                </div>
-                <div>
-                    <p class="text-xs font-mono text-muted mb-1">Fine</p>
-                    <p class="text-paper text-sm font-semibold">
-                        <?= date('d/m/Y', strtotime($fsl['data_fine'])) ?>
-                    </p>
-                </div>
+            <!-- Anno scolastico sidebar -->
+            <div class="mt-6 pt-6 border-t border-border">
+                <p class="text-xs font-mono text-muted mb-1">Anno Scolastico</p>
+                <p class="text-ink text-sm font-semibold font-mono">
+                    <?= htmlspecialchars($fsl['anno_scolastico']) ?>
+                </p>
             </div>
         </div>
     </aside>
 
 </main>
 
-<!-- NAVIGAZIONE TORNA INDIETRO-->
+<!--NAVIGAZIONE TORNA INDIETRO-->
 <div class="px-6 md:px-12 pb-12">
     <a href="index.php"
        class="inline-flex items-center gap-2 text-sm font-mono text-muted

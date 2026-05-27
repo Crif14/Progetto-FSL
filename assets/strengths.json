@@ -1,0 +1,27 @@
+[
+    {
+        "icon": "⚡",
+        "titolo": "Apprendimento Rapido",
+        "testo": "Mi adatto velocemente a nuove tecnologie e contesti, trasformando ogni sfida in opportunità di crescita."
+    },
+    {
+        "icon": "🔍",
+        "titolo": "Problem Solving",
+        "testo": "Affronto i problemi in modo sistematico, analizzando le cause radice e scegliendo soluzioni efficaci."
+    },
+    {
+        "icon": "🤝",
+        "titolo": "Lavoro in Team",
+        "testo": "Collaboro efficacemente con team multidisciplinari, come dimostrato nelle esperienze con Accenture e IBM."
+    },
+    {
+        "icon": "🎯",
+        "titolo": "Attenzione al Dettaglio",
+        "testo": "Curo ogni aspetto del lavoro, dalla qualità tecnica del codice all'esperienza utente finale."
+    },
+    {
+        "icon": "🛠️",
+        "titolo": "Autonomia Operativa",
+        "testo": "Gestisco task in autonomia, organizzo le priorità e rispetto le scadenze anche in contesti complessi."
+    }
+]

@@ -1,0 +1,65 @@
+services:
+
+  # ── Database MySQL ─────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: fsl_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fsl_portfolio
+      MYSQL_USER: fsl_user
+      MYSQL_PASSWORD: fsl_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./aggiorna_dati.sql:/docker-entrypoint-initdb.d/02_dati.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "fsl_user", "-pfsl_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fsl_net
+
+  # ── phpMyAdmin ─────────────────────────────────────────────
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: fsl_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_USER: fsl_user
+      PMA_PASSWORD: fsl_pass
+    ports:
+      - "8081:80"
+    networks:
+      - fsl_net
+
+  # ── PHP + Apache ───────────────────────────────────────────
+  web:
+    build: .                            # usa il Dockerfile nella stessa cartella
+    container_name: fsl_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy      # aspetta che il DB sia pronto
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - fsl_net
+
+# ── Volumi e reti ──────────────────────────────────────────
+volumes:
+  db_data:
+
+networks:
+  fsl_net:
+    driver: bridge

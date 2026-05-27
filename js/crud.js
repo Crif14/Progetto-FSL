@@ -1,10 +1,8 @@
-/* ============================================================
-   js/crud.js  —  Interattività UI per le operazioni CRUD
-============================================================ */
+/* Interattività UI per le operazioni CRUD*/
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* ── Toggle modale Aggiungi FSL ────────────────────────── */
+    /* Toggle modale Aggiungi FSL */
     const btnAdd    = document.getElementById('btn-aggiungi');
     const modalAdd  = document.getElementById('modal-aggiungi');
     const btnCloseAdd = document.getElementById('close-modal-aggiungi');
@@ -33,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ── Conferma eliminazione ─────────────────────────────── */
+    /* Conferma eliminazione*/
     const deleteForms = document.querySelectorAll('.form-delete');
 
     deleteForms.forEach((form) => {
@@ -46,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* ── Flash message auto-dismiss ───────────────────────── */
+    /* Flash message auto-dismiss */
     const flash = document.getElementById('flash-message');
     if (flash) {
         setTimeout(() => {
@@ -57,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3500);
     }
 
-    /* ── Escape per chiudere la modale ─────────────────────── */
+    /* Escape per chiudere la modale */
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modalAdd) {
             modalAdd.classList.add('hidden');

@@ -1,10 +1,10 @@
 <?php
 //  config/db.php  —  Connessione al database
 
-define('DB_SERVER',   'sql303.infinityfree.com');
-define('DB_USERNAME', 'if0_41972051');
-define('DB_PASSWORD', 'LineaTempo2026'); 
-define('DB_NAME',     'if0_41972051_if0_41972051_fsl_db');
+define('DB_SERVER',   'db');
+define('DB_USERNAME', 'fsl_user');
+define('DB_PASSWORD', 'fsl_pass');
+define('DB_NAME',     'fsl_portfolio');
 
 $conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 

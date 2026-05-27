@@ -1,6 +1,4 @@
-/* ============================================================
-   js/timeline.js  —  Scorrimento drag della timeline orizzontale
-============================================================ */
+/* Scorrimento drag della timeline orizzontale*/
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -9,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!outer || !track) return;
 
-    /* ── Stato drag ────────────────────────────────────────── */
+    /* Stato drag*/
     let isDragging  = false;
     let startX      = 0;
     let currentX    = 0;
@@ -17,14 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const FRICTION  = 0.08;    // inerzia (0 = istantaneo, 1 = non si muove mai)
     let rafId       = null;
 
-    /* ── Limiti scorrimento ────────────────────────────────── */
+    /* Limiti scorrimento */
     const getMaxScroll = () => {
         return -(track.scrollWidth - outer.clientWidth);
     };
 
     const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
-    /* ── Animazione lerp ───────────────────────────────────── */
+    /* Animazione lerp */
     const animate = () => {
         currentX += (targetX - currentX) * (1 - FRICTION);
 
@@ -36,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     rafId = requestAnimationFrame(animate);
 
-    /* ── Mouse drag ────────────────────────────────────────── */
+    /* Mouse drag */
     outer.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX - currentX;
@@ -54,14 +52,14 @@ document.addEventListener('DOMContentLoaded', () => {
         outer.style.cursor = 'grab';
     });
 
-    /* ── Scroll con rotella ────────────────────────────────── */
+    /* Scroll con rotella */
     outer.addEventListener('wheel', (e) => {
         e.preventDefault();
         const delta = e.deltaY || e.deltaX;
         targetX = clamp(targetX - delta * 1.2, getMaxScroll(), 0);
     }, { passive: false });
 
-    /* ── Touch (mobile) ────────────────────────────────────── */
+    /*  Touch (mobile) */
     let touchStartX = 0;
 
     outer.addEventListener('touchstart', (e) => {
@@ -73,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         targetX = clamp(raw, getMaxScroll(), 0);
     }, { passive: true });
 
-    /* ── Pulsanti freccia ──────────────────────────────────── */
+    /* Pulsanti freccia */
     const STEP = 340;
 
     const btnLeft  = document.getElementById('timeline-prev');

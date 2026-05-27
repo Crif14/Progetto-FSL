@@ -1,19 +1,15 @@
-/*
-   style.css  —  Stile Minimal / Editorial — Light Mode
-   Tailwind gestisce il layout, qui definiamo identità visiva
-*/
 
-/*Variabili */
 :root {
-    --color-bg: #f8f6f1;
-    /* carta leggermente calda */
+    --color-bg: #f4f6f9;
     --color-surface: #ffffff;
-    --color-ink: #111111;
-    --color-muted: #888880;
-    --color-border: #e2ddd6;
-    --color-accent: #1a1a1a;
-    /* quasi nero — elegante */
-    --color-tag: #111111;
+    --color-ink: #1a1f2e;
+    --color-muted: #6b7280;
+    --color-border: #dce3ee;
+    --color-accent: #1e3a5f;
+    --color-accent2: #2d5a8e;
+    /* accent più chiaro per hover */
+    --color-tag-bg: #e8eef7;
+    --color-tag-txt: #1e3a5f;
     --color-card: #ffffff;
     --timeline-gap: 320px;
 }
@@ -35,10 +31,10 @@ body {
     font-family: 'DM Sans', sans-serif;
 }
 
-/* Scrollbar*/
+/* Scrollbar */
 ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -51,15 +47,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-muted);
+    background: var(--color-accent2);
 }
 
 /* NAVBAR*/
 .nav-bar {
-    background: rgba(248, 246, 241, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(244, 246, 249, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
 }
 
 /* TIMELINE ORIZZONTALE*/
@@ -75,15 +72,20 @@ body {
     cursor: grabbing;
 }
 
-/* Linea centrale */
+/* Linea centrale con gradiente navy */
 .timeline-outer::before {
     content: '';
     position: absolute;
     top: 50%;
     left: 0;
     right: 0;
-    height: 1px;
-    background: var(--color-border);
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--color-border) 8%,
+            var(--color-accent) 50%,
+            var(--color-border) 92%,
+            transparent 100%);
     transform: translateY(-50%);
     pointer-events: none;
     z-index: 0;
@@ -99,7 +101,7 @@ body {
     transition: transform 0.05s linear;
 }
 
-/* Card*/
+/* Card */
 .timeline-item {
     position: relative;
     width: var(--timeline-gap);
@@ -107,13 +109,7 @@ body {
     z-index: 1;
 }
 
-.timeline-item:nth-child(odd) .timeline-card {
-    margin-bottom: 5rem;
-}
-
-.timeline-item:nth-child(even) .timeline-card {
-    margin-top: 5rem;
-}
+/* margin gestito via PHP con classi mb-20 / mt-20 */
 
 .timeline-item::before {
     content: '';
@@ -125,13 +121,8 @@ body {
     transform: translateX(-50%);
 }
 
-.timeline-item:nth-child(odd)::before {
+.timeline-item::before {
     bottom: 0;
-    height: 5rem;
-}
-
-.timeline-item:nth-child(even)::before {
-    top: 0;
     height: 5rem;
 }
 
@@ -141,19 +132,19 @@ body {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 10px;
-    height: 10px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
-    background: var(--color-ink);
-    border: 2px solid var(--color-bg);
-    box-shadow: 0 0 0 1px var(--color-ink);
+    background: var(--color-accent);
+    border: 4px solid var(--color-bg);
+    box-shadow: 0 0 0 3px var(--color-accent), 0 4px 12px rgba(30, 58, 95, 0.25);
     z-index: 2;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .timeline-item:hover .timeline-dot {
-    transform: translate(-50%, -50%) scale(1.5);
-    box-shadow: 0 0 0 2px var(--color-ink);
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 0 3px var(--color-accent), 0 0 16px rgba(30, 58, 95, 0.25);
 }
 
 /* Card contenuto */
@@ -161,28 +152,32 @@ body {
     position: relative;
     background: var(--color-card);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
-    /* angoli quasi dritti — editoriale */
+    border-radius: 12px;
     padding: 1.5rem;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     text-decoration: none;
     display: block;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.05);
 }
 
 .timeline-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-    border-color: var(--color-ink);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(30, 58, 95, 0.12);
+    border-color: var(--color-accent2);
 }
 
 .timeline-card .card-tag {
     display: inline-block;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-muted);
+    color: var(--color-tag-txt);
+    background: var(--color-tag-bg);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
     margin-bottom: 0.75rem;
+    font-weight: 600;
 }
 
 .timeline-card .card-title {
@@ -222,97 +217,129 @@ body {
     align-items: center;
     justify-content: center;
     transition: background 0.2s, border-color 0.2s, transform 0.2s;
-    font-size: 0.75rem;
     color: var(--color-muted);
 }
 
 .timeline-card:hover .card-arrow {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
     color: white;
     transform: rotate(45deg);
 }
 
-/* Frecce navigazione */
+/* ── Frecce navigazione ─────────────────────────────────── */
 .timeline-nav-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    color: var(--color-ink);
+    color: var(--color-accent);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
 }
 
 .timeline-nav-btn:hover {
-    border-color: var(--color-ink);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.2);
 }
 
-/* PANNELLO CRUD*/
+/* ══════════════════════════════════════════════════════════
+   PANNELLO CRUD
+══════════════════════════════════════════════════════════ */
 .crud-panel {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.05);
 }
 
-/* PAGINA DETTAGLIO*/
+/* ══════════════════════════════════════════════════════════
+   PAGINA DETTAGLIO
+══════════════════════════════════════════════════════════ */
 .detail-hero {
-    background: var(--color-surface);
+    background: linear-gradient(135deg, #ffffff 0%, #e8eef7 100%);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.07);
 }
 
-/* CHI SONO — Punti di forza*/
+/* ══════════════════════════════════════════════════════════
+   CHI SONO — Punti di forza
+══════════════════════════════════════════════════════════ */
 .strength-card {
-    border-left: 2px solid var(--color-ink);
+    border-left: 3px solid var(--color-accent);
     background: var(--color-surface);
     border-top: 1px solid var(--color-border);
     border-right: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
+    border-radius: 0 8px 8px 0;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .strength-card:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transform: translateX(5px);
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.1);
 }
 
-/* FORM*/
+/* ══════════════════════════════════════════════════════════
+   FORM
+══════════════════════════════════════════════════════════ */
 .form-input {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 0.75rem 1rem;
     color: var(--color-ink);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.9rem;
     width: 100%;
-    transition: border-color 0.2s, background 0.2s;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     outline: none;
 }
 
 .form-input:focus {
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
     background: var(--color-surface);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
 }
 
 .form-input::placeholder {
     color: var(--color-muted);
 }
 
-/* ANIMAZIONI*/
+/* ══════════════════════════════════════════════════════════
+   BADGE / TAG generici
+══════════════════════════════════════════════════════════ */
+.badge-navy {
+    display: inline-block;
+    background: var(--color-tag-bg);
+    color: var(--color-tag-txt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMAZIONI
+══════════════════════════════════════════════════════════ */
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(18px);
     }
 
     to {
@@ -322,27 +349,52 @@ body {
 }
 
 .fade-up {
-    animation: fadeUp 0.4s ease forwards;
+    animation: fadeUp 0.45s ease forwards;
 }
 
 .fade-up-delay-1 {
-    animation: fadeUp 0.4s ease 0.1s forwards;
+    animation: fadeUp 0.45s ease 0.1s forwards;
     opacity: 0;
 }
 
 .fade-up-delay-2 {
-    animation: fadeUp 0.4s ease 0.2s forwards;
+    animation: fadeUp 0.45s ease 0.2s forwards;
     opacity: 0;
 }
 
 .fade-up-delay-3 {
-    animation: fadeUp 0.4s ease 0.3s forwards;
+    animation: fadeUp 0.45s ease 0.3s forwards;
     opacity: 0;
 }
 
-/* DIVISORE EDITORIALE*/
-.editorial-rule {
-    border: none;
-    border-top: 1px solid var(--color-border);
-    margin: 0;
+/* ══════════════════════════════════════════════════════════
+   MARCATORI ANNO sulla timeline
+══════════════════════════════════════════════════════════ */
+.timeline-year-marker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 80px;
+    z-index: 3;
+}
+
+/* Dot grande per l'anno */
+.year-dot {
+    display: none;
+}
+
+/* Etichetta anno — sopra la linea */
+.year-label {
+    position: absolute;
+    top: calc(50% - 36px);
+    /* sopra il dot */
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    white-space: nowrap;
+    user-select: none;
 }

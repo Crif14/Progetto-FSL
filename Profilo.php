@@ -2,7 +2,7 @@
 require_once 'config/db.php';
 $pageTitle = 'Chi Sono — Portfolio FSL';
 
-/ Recupera certificazioni dal DB divise per categoria
+// Recupera certificazioni dal DB divise per categoria
 $sql  = "SELECT * FROM certificazione ORDER BY categoria, anno DESC";
 $stmt = $conn->prepare($sql);
 $stmt->execute();
@@ -32,7 +32,7 @@ include 'includes/header.php';
         <div class="relative shrink-0">
             <div class="w-32 h-32 md:w-44 md:h-44 rounded-2xl overflow-hidden
                         ring-4 ring-accent/30 bg-muted flex items-center justify-center">
-                <img src="assets/profilo.jpg"
+                <img src="assets\immagineProfilo.jpg"
                      alt="Foto profilo"
                      class="w-full h-full object-cover"
                      onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'font-display text-6xl text-paper\'>CS</span>'" />
@@ -52,10 +52,10 @@ include 'includes/header.php';
     </div>
 </section>
 
-<!-- CORPO: DESCRIZIONE + PUNTI DI FORZA-->
+<!--DESCRIZIONE + PUNTI DI FORZA-->
 <main class="px-6 md:px-12 pb-16 grid md:grid-cols-5 gap-12 fade-up fade-up-delay-1">
 
-    <!-- Colonna sinistra: Chi sono + Stack -->
+    <!--  Chi sono -->
     <div class="md:col-span-3">
         <p class="text-xs font-mono text-muted uppercase tracking-widest mb-5">Su di Me</p>
 
@@ -78,7 +78,6 @@ include 'includes/header.php';
             </p>
         </div>
 
-        <!-- Stack tecnologico -->
         <div class="mt-10">
             <p class="text-xs font-mono text-muted uppercase tracking-widest mb-4">Tech Stack</p>
             <div class="flex flex-wrap gap-2">
@@ -97,25 +96,14 @@ include 'includes/header.php';
         </div>
     </div>
 
-    <!-- Colonna destra: Punti di forza -->
+    <!--Punti di forza -->
     <aside class="md:col-span-2">
         <p class="text-xs font-mono text-muted uppercase tracking-widest mb-5">
             Punti di Forza
         </p>
 
         <?php
-        $strengths = [
-            ['icon' => '⚡', 'titolo' => 'Apprendimento Rapido',
-             'testo' => 'Mi adatto velocemente a nuove tecnologie e contesti, trasformando ogni sfida in opportunità di crescita.'],
-            ['icon' => '🔍', 'titolo' => 'Problem Solving',
-             'testo' => 'Affronto i problemi in modo sistematico, analizzando le cause radice e scegliendo soluzioni efficaci.'],
-            ['icon' => '🤝', 'titolo' => 'Lavoro in Team',
-             'testo' => 'Collaboro efficacemente con team multidisciplinari, come dimostrato nelle esperienze con Accenture e IBM.'],
-            ['icon' => '🎯', 'titolo' => 'Attenzione al Dettaglio',
-             'testo' => 'Curo ogni aspetto del lavoro, dalla qualità tecnica del codice all\'esperienza utente finale.'],
-            ['icon' => '🛠️', 'titolo' => 'Autonomia Operativa',
-             'testo' => 'Gestisco task in autonomia, organizzo le priorità e rispetto le scadenze anche in contesti complessi.'],
-        ];
+        $strengths = json_decode(file_get_contents('assets/strengths.json'), true);
         foreach ($strengths as $s):
         ?>
         <div class="strength-card rounded-xl px-5 py-4 mb-4">
@@ -132,7 +120,7 @@ include 'includes/header.php';
 
 </main>
 
-<!-- SEZIONE CERTIFICAZIONI (dal DB)-->
+<!-- SEZIONE CERTIFICAZIONI -->
 <section class="px-6 md:px-12 pb-16 fade-up fade-up-delay-2">
 
     <p class="text-xs font-mono text-muted uppercase tracking-widest mb-8">Certificazioni</p>
